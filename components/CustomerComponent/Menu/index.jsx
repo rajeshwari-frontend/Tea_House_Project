@@ -1,6 +1,8 @@
 "use client";
+
 import { useState } from "react";
-import "./index.css";
+import MenuItemCard from "@/components/CustomerComponent/MenuItemCard";
+import SectionHeading from "@/components/CustomerComponent/SectionHeading";
 
 const menuItems = [
   { id: 1, name: "Masala Tea", price: 40 },
@@ -10,44 +12,35 @@ const menuItems = [
   { id: 5, name: "Herbal Tea", price: 60 },
 ];
 
-function Menu() {
+export default function Menu() {
   const [orderedItem, setOrderedItem] = useState(null);
 
   return (
-    <section className="menu" id="menu">
-      <h1 className="menu-title">Our Menu</h1>
+    <section id="menu" className="bg-tea-black px-5 py-16 sm:px-8 sm:py-20 lg:px-12 lg:py-24">
+      <div className="mx-auto max-w-5xl">
+        <SectionHeading
+          eyebrow="From our tea bar"
+          title="Find your favorite."
+          description="Freshly brewed with quality leaves, warming spices, and plenty of care."
+        />
 
-      <p className="menu-subtitle">
-        Freshly Brewed Teas with Authentic Taste
-      </p>
+        <div className="grid gap-4 sm:grid-cols-2">
+          {menuItems.map((item) => (
+            <MenuItemCard
+              key={item.id}
+              item={item}
+              isOrdered={orderedItem === item.id}
+              onOrder={setOrderedItem}
+            />
+          ))}
+        </div>
 
-      <div className="menu-container">
-        {menuItems.map((item) => (
-          <div className="menu-card" key={item.id}>
-            <h3 className="menu-left">{item.name}</h3>
-
-            <p className="menu-left">₹{item.price}</p>
-
-            <div>
-              <button
-                className="menu-btn"
-                onClick={() => setOrderedItem(item.id)}
-                disabled={orderedItem === item.id}
-              >
-                {orderedItem === item.id ? "Ordered" : "Order"}
-              </button>
-
-              {orderedItem === item.id && (
-                <p className="success-msg">
-                Order Placed Successfully!!
-                </p>
-              )}
-            </div>
-          </div>
-        ))}
+        {orderedItem !== null && (
+          <p role="status" className="mt-6 text-center text-sm text-emerald-300">
+            Added to your order. We’ll have it brewing soon.
+          </p>
+        )}
       </div>
     </section>
   );
 }
-
-export default Menu;

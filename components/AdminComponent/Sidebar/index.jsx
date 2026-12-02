@@ -1,115 +1,81 @@
-import { GiTeapot } from "react-icons/gi";
-import { MdDashboard } from "react-icons/md";
-import { FiShoppingBag } from "react-icons/fi";
-import { LuCoffee } from "react-icons/lu";
-import { MdGridView } from "react-icons/md";
-import { MdOutlineMail } from "react-icons/md";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { FiLogOut, FiShoppingBag, FiX } from "react-icons/fi";
 import { HiOutlineUsers } from "react-icons/hi";
 import { IoSettingsOutline } from "react-icons/io5";
-import { FiLogOut } from "react-icons/fi";
-import { FiX } from "react-icons/fi";
-import Link from "next/link";
-import "./index.css";
+import { LuCoffee } from "react-icons/lu";
+import { MdDashboard, MdGridView, MdOutlineMail } from "react-icons/md";
+import { GiTeapot } from "react-icons/gi";
 
 const menuItems = [
-  {
-    id: 1,
-    icon: <MdDashboard />,
-    title: "Dashboard",
-    path: "/admin",
-
-  },
-  {
-    id: 2,
-    icon: <FiShoppingBag />,
-    title: "Orders",
-    path: "/admin/orders",  
-  },
-  {
-    id: 3,
-    icon: <LuCoffee />,
-    title: "Menu Items",
-    path: "/admin/menu-items",
-  },
-  {
-    id: 4,
-    icon: <MdGridView />,
-    title: "Categories",
-    path: "/admin/categories",
-  },
-  {
-    id: 5,
-    icon: <MdOutlineMail />,
-    title: "Messages",
-    path: "/admin/messages",
-  },
-  {
-    id: 6,
-    icon: <HiOutlineUsers />,
-    title: "Subscribers",
-    path: "/admin/subscribers",
-  },
-  {
-    id: 7,
-    icon: <IoSettingsOutline />,
-    title: "Settings",
-    path: "/admin/settings",
-  },
+  { title: "Dashboard", path: "/admin", icon: MdDashboard },
+  { title: "Orders", path: "/admin/orders", icon: FiShoppingBag },
+  { title: "Menu Items", path: "/admin/menu-items", icon: LuCoffee },
+  { title: "Categories", path: "/admin/categories", icon: MdGridView },
+  { title: "Messages", path: "/admin/messages", icon: MdOutlineMail },
+  { title: "Subscribers", path: "/admin/subscribers", icon: HiOutlineUsers },
+  { title: "Settings", path: "/admin/settings", icon: IoSettingsOutline },
 ];
 
-const Sidebar = ({ isSidebarOpen, setIsSidebarOpen }) => {
+export default function Sidebar({ isSidebarOpen, setIsSidebarOpen }) {
+  const pathname = usePathname();
+
   return (
-    <div className={`sidebar ${isSidebarOpen ? "open" : ""}`}>
-      <div className="sidebar-header">
-  <FiX
-    className="close-icon"
-    onClick={() => setIsSidebarOpen(false)}
-  />
-</div>
-      <div>
-        <div className="logo-section">
-          <div className="logo-icon">
-            <GiTeapot className="tea-icon" />
-          </div>
-
-          <div className="logo-text">
-            <h1>Tea House</h1>
-            <p>Admin Panel</p>
-          </div>
-        </div>
-
-        <div className="menu-section">
-  {menuItems.map((item) => (
-    <Link
-      href={item.path}
-      className="menu-item"
-      key={item.id}
+    <aside
+      className={`fixed inset-y-0 left-0 z-50 flex w-56 flex-col justify-between border-r border-white/10 bg-tea-black transition-transform duration-300 md:translate-x-0 ${
+        isSidebarOpen ? "translate-x-0" : "-translate-x-full"
+      }`}
     >
-      <span className="menu-icon">
-        {item.icon}
-      </span>
-
-      <span className="menu-title">
-        {item.title}
-      </span>
-    </Link>
-  ))}
-</div>
-      </div>
-
-      <div className="bottom-section">
-        <div className="logout-section">
-          <span className="logout-icon">
-            <FiLogOut />
-          </span>
-
-          <span className="logout-title">
-            Logout
-          </span>
+      <div>
+        <div className="flex items-center justify-between border-b border-white/10 px-5 py-5">
+          <Link href="/admin" className="flex items-center gap-3">
+            <GiTeapot aria-hidden="true" className="text-3xl text-tea-orange" />
+            <span>
+              <span className="block font-serif text-lg font-semibold text-tea-cream">Tea House</span>
+              <span className="mt-0.5 block text-[10px] font-semibold uppercase tracking-[0.2em] text-tea-orange">Admin panel</span>
+            </span>
+          </Link>
+          <button
+            type="button"
+            aria-label="Close navigation menu"
+            onClick={() => setIsSidebarOpen(false)}
+            className="rounded-md p-2 text-[#bdb4a7] hover:bg-white/5 hover:text-white md:hidden"
+          >
+            <FiX aria-hidden="true" className="text-xl" />
+          </button>
         </div>
-      </div>
-    </div>
-  );
-};
 
-export default Sidebar;
+        <nav aria-label="Admin navigation" className="space-y-1 px-3 py-5">
+          {menuItems.map(({ title, path, icon: Icon }) => {
+            const isActive = pathname === path;
+
+            return (
+              <Link
+                key={path}
+                href={path}
+                onClick={() => setIsSidebarOpen(false)}
+                aria-current={isActive ? "page" : undefined}
+                className={`flex items-center gap-3 rounded-lg px-3 py-3 text-sm font-medium transition ${
+                  isActive
+                    ? "bg-tea-orange/15 text-tea-orange-light"
+                    : "text-[#c8c0b5] hover:bg-white/5 hover:text-[#f4eee5]"
+                }`}
+              >
+                <Icon aria-hidden="true" className="text-lg" />
+                {title}
+              </Link>
+            );
+          })}
+        </nav>
+      </div>
+
+      <button
+        type="button"
+        className="flex items-center gap-3 border-t border-white/10 px-6 py-5 text-sm text-tea-muted transition hover:text-tea-orange-light"
+      >
+        <FiLogOut aria-hidden="true" className="text-lg" />
+        Logout
+      </button>
+    </aside>
+  );
+}

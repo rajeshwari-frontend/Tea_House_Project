@@ -59,7 +59,7 @@ const SalesChart = () => {
           <Line
             type="monotone"
             dataKey="sales"
-            stroke="#ff8c00"
+            stroke="#d99a5b"
             strokeWidth={3}
           />
         </LineChart>

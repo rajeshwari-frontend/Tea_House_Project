@@ -19,7 +19,7 @@
 }
 
 .view-all-btn {
-    background: #ff8c00;
+    background: #d99a5b;
     color: white;
     border: none;
     padding: 8px 18px;
@@ -29,7 +29,7 @@
 }
 
 .view-all-btn:hover {
-    background: #e67e00;
+    background: #c68449;
 }
 
 .orders-table {
@@ -40,7 +40,7 @@
 .orders-table th {
     text-align: left;
     padding: 14px;
-    color: #ff8c00;
+    color: #d99a5b;
     border-bottom: 1px solid #333;
 }
 

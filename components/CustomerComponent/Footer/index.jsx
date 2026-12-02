@@ -1,24 +1,17 @@
-import "./index.css";
+import Link from "next/link";
+import { GiTeapot } from "react-icons/gi";
 
-function Footer() {
+export default function Footer() {
   return (
-    <footer className="footer">
-        <img
-  src="https://i.pinimg.com/736x/49/ee/88/49ee884fa52f53e2fbc9d4c3dd6ce33c.jpg"
-  alt="Tea Cup"
-  className="footer-image"
-/>
-      <h2 className="footer-logo">Tea House</h2>
-
-      <p className="footer-text">
-        Freshly Brewed Tea, Fresh Moments.
-      </p>
-
-      <p className="footer-copy">
-        © 2026 Tea House. All Rights Reserved.
-      </p>
+    <footer className="border-t border-white/10 bg-tea-deep px-5 py-10 text-tea-cream sm:px-8">
+      <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 text-center sm:flex-row sm:text-left">
+        <Link href="/customer" className="flex items-center gap-3">
+          <GiTeapot aria-hidden="true" className="text-3xl text-tea-orange" />
+          <span className="font-serif text-xl font-semibold">Tea House</span>
+        </Link>
+        <p className="text-sm text-[#aaa397]">Freshly brewed tea. Fresh moments.</p>
+        <p className="text-xs text-[#817a70]">© {new Date().getFullYear()} Tea House</p>
+      </div>
     </footer>
   );
 }
-
-export default Footer;

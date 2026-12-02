@@ -12,7 +12,7 @@
 }
 
 .add-menu-btn {
-  background-color: orange;
+  background-color: #d99a5b;
   color: white;
   border: none;
   padding: 12px 20px;
@@ -47,14 +47,14 @@
 }
 
 .search-input:focus {
-  border-color: #f59e0b;
+  border-color: #d99a5b;
 }
 .add-menu-form {
   background: #1f1f1f;
   padding: 20px;
   border-radius: 10px;
   margin-bottom: 25px;
-  border: 1px solid #f59e0b;
+  border: 1px solid #d99a5b;
 }
 
 .add-menu-form h2 {
@@ -82,7 +82,7 @@
 
 .form-fields input:focus,
 .form-fields select:focus {
-  border-color: #f59e0b;
+  border-color: #d99a5b;
 }
 
 .form-actions {
@@ -102,7 +102,7 @@
 }
 
 .save-btn {
-  background: #f59e0b;
+  background: #d99a5b;
   color: white;
 }
 

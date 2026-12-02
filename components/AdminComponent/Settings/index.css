@@ -19,7 +19,7 @@
 
 .settings-form {
   background: #1f1f1f;
-  border: 1px solid #f59e0b;
+  border: 1px solid #d99a5b;
   border-radius: 12px;
   padding: 30px;
   box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
@@ -32,7 +32,7 @@
 }
 
 .form-group label {
-  color: #f59e0b;
+  color: #d99a5b;
   font-size: 15px;
   font-weight: 600;
   margin-bottom: 8px;
@@ -54,7 +54,7 @@
 
 .form-group input:focus,
 .form-group textarea:focus {
-  border-color: #f59e0b;
+  border-color: #d99a5b;
   box-shadow: 0 0 8px rgba(245, 158, 11, 0.3);
 }
 
@@ -79,7 +79,7 @@
 .save-btn {
   width: 50%;
   padding: 14px;
-  background: #f59e0b;
+  background: #d99a5b;
   color: #1f1f1f;
   border: none;
   border-radius: 8px;

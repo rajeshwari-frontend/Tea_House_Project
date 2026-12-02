@@ -12,7 +12,7 @@
 }
 
 .menu-table th {
-  color: #f59e0b;
+  color: #d99a5b;
   text-align: left;
   padding: 15px;
   font-size: 18px;
@@ -51,7 +51,7 @@
 /* Button */
 
 .edit-btn {
-  background: #ff8c00;
+  background: #d99a5b;
   color: white;
   border: none;
   padding: 8px 18px;

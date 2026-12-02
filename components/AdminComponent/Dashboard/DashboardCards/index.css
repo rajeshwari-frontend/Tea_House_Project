@@ -18,7 +18,7 @@
     width:58px;
     height:58px;
     border-radius:50%;
-    background:#ff8c00;
+    background:#d99a5b;
     color:#fff;
     display:flex;
     justify-content:center;
@@ -44,7 +44,7 @@
 }
 
 .card-growth{
-    color:#ff8c00;
+    color:#d99a5b;
     font-size:13px;
 }
 @media (max-width: 768px) {

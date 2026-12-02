@@ -1,84 +1,75 @@
 @import "tailwindcss";
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+
+@theme {
+  --color-tea-black: #11120f;
+  --color-tea-deep: #0c0d0b;
+  --color-tea-panel: #191a16;
+  --color-tea-orange: #d99a5b;
+  --color-tea-orange-light: #e6ad73;
+  --color-tea-cream: #f4eee5;
+  --color-tea-muted: #c8c0b5;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+:root {
+  --background: #11120f;
+  --foreground: #f4eee5;
+  --accent: #d99a5b;
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html,
+  body {
+    min-height: 100%;
+    max-width: 100vw;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: Arial, Helvetica, sans-serif;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  button,
+  input {
+    font: inherit;
+  }
+
+  button,
+  a {
+    -webkit-tap-highlight-color: transparent;
   }
 }
 
-html {
-  height: 100%;
-}
-
-html,
-body {
-  max-width: 100vw;
-  overflow-x: hidden;
-}
-
-body {
-  margin: 0;
-  padding: 0;
-  overflow-y: scroll;
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
-}
-
-* {
-  box-sizing: border-box;
-  padding: 0;
-  margin: 0;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
 .dashboard-layout {
   display: flex;
-  flex-direction: row;
-  height: 100vh;
+  min-height: 100vh;
 }
 
 .dashboard-content {
   flex: 1;
+  min-width: 0;
   margin-left: 220px;
   padding: 20px;
-  width: 100%;
-  min-width: 0;
-  box-sizing: border-box;
 }
 
-  @media (max-width: 768px) {
+@media (max-width: 767px) {
   .dashboard-content {
-    margin-left: 0;
     width: 100%;
-    min-width: 0;
-    padding: 16px;   /* or 20px if you want more space */
+    margin-left: 0;
+    padding: 16px;
   }
-}
 
-.mobile-menu-btn {
-  display: none;
-}
-
-@media (max-width: 768px) {
-  .mobile-menu-btn {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 36px;
-    height: 36px;
-    margin: 12px 0 0 12px;
-    border: none;
-    background: transparent;
-    font-size: 22px;
-    cursor: pointer;
-  }
 }
